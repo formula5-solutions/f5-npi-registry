@@ -1,0 +1,12 @@
+<!-- Formula5 brand pattern, on dark backgrounds. White shapes at 20% opacity (80% transparency). For busier layouts or photo overlays change opacity to 0.1 (90% transparency). Never raise above 0.2. -->
+<svg opacity="0.1" width="1301" height="501" viewBox="0 0 1301 501" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1000.51 400.007L1149.63 400.007C1149.63 400.007 1199.93 400.498 1200.01 350.507C1200.08 300.507 1150.01 300.007 1150.01 300.007L1000.01 300.007L1000.01 200.007L1150.01 200.007C1150.01 200.007 1300.24 200.553 1300.01 350.507C1299.97 373 1295.28 414.105 1250.38 459.018C1208.37 500.266 1149.51 500.011 1149.51 500.011L1000.01 500.011L1000.01 400.007L1000.51 400.007Z" fill="#FFFFFF"/>
+<path d="M800 500.002L800.002 400L900.002 400.002L849.967 450.11L800 500.002Z" fill="#FFFFFF"/>
+<path d="M800.005 100.002L700.002 100.002L700.002 200.002L750.111 149.968L800.005 100.002Z" fill="#FFFFFF"/>
+<rect x="800" y="200" width="100" height="100" fill="#FFFFFF"/>
+<rect x="299" y="300" width="100" height="100" fill="#FFFFFF"/>
+<rect x="900" y="300" width="100" height="100" fill="#FFFFFF"/>
+<rect x="400" y="200" width="300" height="100" fill="#FFFFFF"/>
+<path d="M1000 200H900V0H1200V100H1000V200Z" fill="#FFFFFF"/>
+<rect y="400" width="300" height="100" fill="#FFFFFF"/>
+</svg>

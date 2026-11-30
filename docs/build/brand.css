@@ -1,0 +1,95 @@
+/* Formula5 brand layer over the kit's style.css (Formula5 Brandbook 2026, Pure Black edition).
+   Brand colours: black #000000, red #DF4844, azure #0572BF, white. System colours (state only):
+   dark grey #757575, light grey #E3E3E3, green #168752, orange #E8A317.
+   Headlines stay black or white. Red marks what matters (keys, progress, numbers); azure is links only.
+   Open Sans is the brand font; the logo and pattern are the official files in brand/. */
+
+@font-face { font-family: "Open Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("brand/OpenSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url("brand/OpenSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 300; font-style: italic; font-display: swap; src: url("brand/OpenSans-LightItalic.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("brand/OpenSans-Semibold.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("brand/OpenSans-Bold.woff2") format("woff2"); }
+
+:root {
+  --font: "Open Sans", sans-serif;
+  --f5-black: #000000; --f5-red: #DF4844; --f5-azure: #0572BF; --f5-white: #FFFFFF;
+  --f5-grey: #757575; --f5-light: #E3E3E3; --f5-green: #168752; --f5-orange: #E8A317;
+  --paper: var(--f5-white);
+  --panel: var(--f5-light);
+  --panel-2: var(--f5-light);
+  --rule: var(--f5-light);
+  --ink: var(--f5-black);
+  --muted: var(--f5-grey);
+  --accent: var(--f5-azure);
+  --accent-ink: var(--f5-white);
+  --accent-tint: var(--f5-white);
+  --key: var(--f5-red);
+  --warn: var(--f5-black);
+  --warn-tint: var(--f5-white);
+  --ok: var(--f5-green);
+  --ok-tint: var(--f5-white);
+  --bad: var(--f5-red);
+  --bad-tint: var(--f5-white);
+  --hero: var(--f5-black);
+  --hero-ink: var(--f5-white);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: var(--f5-black); --panel: rgb(255 255 255 / .09); --panel-2: rgb(255 255 255 / .09); --rule: rgb(255 255 255 / .16);
+    --ink: var(--f5-white); --muted: #A8A8A8; --accent: var(--f5-white); --accent-ink: var(--f5-black); --accent-tint: var(--f5-black);
+    --warn: var(--f5-white); --warn-tint: var(--f5-black); --ok: var(--f5-green); --ok-tint: var(--f5-black);
+    --bad: var(--f5-red); --bad-tint: var(--f5-black); --hero: var(--f5-black); --hero-ink: var(--f5-white);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: var(--f5-black); --panel: rgb(255 255 255 / .09); --panel-2: rgb(255 255 255 / .09); --rule: rgb(255 255 255 / .16);
+  --ink: var(--f5-white); --muted: #A8A8A8; --accent: var(--f5-white); --accent-ink: var(--f5-black); --accent-tint: var(--f5-black);
+  --warn: var(--f5-white); --warn-tint: var(--f5-black); --ok: var(--f5-green); --ok-tint: var(--f5-black);
+  --bad: var(--f5-red); --bad-tint: var(--f5-black); --hero: var(--f5-black); --hero-ink: var(--f5-white);
+}
+
+/* links: azure on light (5.0:1); on black, white text with an azure underline keeps contrast */
+a { text-decoration-color: var(--f5-azure); text-decoration-thickness: 1.5px; }
+
+/* hero: black, official wordmark, the brand pattern behind it at 10% white */
+.hero { position: relative; overflow: hidden; border-bottom: 4px solid var(--f5-red); }
+.hero::before { content: ""; position: absolute; inset: 0 0 0 auto; width: min(62%, 900px);
+  background: url("brand/pattern-banner-wide-on-dark.svg") right center / auto 100% no-repeat; pointer-events: none; }
+.hero-in { position: relative; }
+.logo { height: 26px; }
+.title { font-weight: 700; letter-spacing: -.01em; }
+.figures li { background: rgb(255 255 255 / .08); }
+.figures .n { color: var(--f5-red); font-weight: 700; }
+.progress span { background: var(--f5-red); }
+
+/* headings: bold, black or white; section numbers in red */
+h1, h2, h3, .content > section > h1 { font-weight: 700; }
+.header-section-number { color: var(--f5-red); }
+.toc a.on { border-left-color: var(--f5-red); background: var(--panel); }
+.toc .toc-section-number { color: var(--muted); }
+th { color: var(--ink); border-bottom-color: var(--ink); }
+.foot, figcaption, .caption { font-style: italic; font-weight: 300; }
+
+/* callouts: grey box; the label carries the state colour */
+.callout, .callout.note, .callout.warning { background: var(--panel); }
+.callout.warning .ctag { color: var(--f5-red); }
+.callout.note .ctag { color: var(--ink); }
+.tag { background: var(--panel); color: var(--ink); }
+.tag.done, .tag.ok { background: var(--f5-green); color: var(--f5-white); }
+.tag.open, .tag.warn { background: var(--f5-orange); color: var(--f5-black); }
+.tag.bad { background: var(--f5-red); color: var(--f5-white); }
+ol.steps .sn { background: var(--f5-red); color: var(--f5-white); }
+.catalogue tr.hit td { background: var(--panel); }
+
+/* diagrams: what the reader cares about is red-outlined; outside systems dashed grey */
+.svg .box { stroke: var(--muted); }
+.svg .box.key { fill: var(--paper); stroke: var(--f5-red); stroke-width: 2; }
+.svg .box.warn { fill: var(--paper); stroke: var(--f5-orange); stroke-width: 2; }
+.svg .box.solid { fill: var(--ink); stroke: var(--ink); }
+.svg .box.solid + text, .svg text.inv { fill: var(--paper); }
+.svg .lane { fill: var(--panel); }
+.svg .edge.key { stroke: var(--f5-red); }
+.svg .head.key { fill: var(--f5-red); }
+.svg text.lane-label { fill: var(--ink); }
+.svg text.red { fill: var(--f5-red); font-weight: 700; }
+.svg .zone { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }

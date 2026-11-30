@@ -96,8 +96,6 @@ To let more roles query it later, run `grant imported privileges on database <yo
 
 Each column has a description and a type in Snowflake. Run `describe view <your_database>.free.npi_dim`, or open the table in Snowsight. Codes such as `entity_type_code` are text (`'1'`, not `1`); `is_active` and the premium flags are booleans.
 
-If you cannot find the listing, it may not be offered in your account's region yet. Write to info@formula5.com.
-
 ## Premium tier {#get-premium}
 
 Premium access is arranged directly with Formula5. Write to info@formula5.com with your Snowflake account identifier and region. Premium data is provided under a separate agreement; the free terms do not cover it. Once access is granted, the premium tables are in the `PREMIUM` schema of the database you add.

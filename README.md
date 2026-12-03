@@ -1,8 +1,8 @@
 <p><img src="assets/banner.svg" alt="Formula5 NPI Registry" width="100%"></p>
 
-<p><a href="https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding"><img src="assets/get-it-on-snowflake.svg" alt="Get it on Snowflake Marketplace" height="56"></a></p>
-
 Every provider in the CMS NPPES registry, one row per NPI, with specialty names, geocoded practice addresses and cleaned columns, refreshed monthly and shared live to your Snowflake account. This guide explains what the tables hold, how to get them, how to query them, how current they are and what the data does not tell you. It describes the product as of 30 November 2026.
+
+<p><a href="https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding"><img src="assets/get-it-on-snowflake.svg" alt="Get it on Snowflake Marketplace" height="56"></a></p>
 
 ## Set it up with an AI assistant
 

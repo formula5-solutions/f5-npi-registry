@@ -1,5 +1,3 @@
-# Formula5 NPI Registry
-
 <p><img src="assets/banner.svg" alt="Formula5 NPI Registry" width="100%"></p>
 
 <p><a href="https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding"><img src="assets/get-it-on-snowflake.svg" alt="Get it on Snowflake Marketplace" height="56"></a></p>
@@ -7,8 +5,6 @@
 Every provider in the CMS NPPES registry, one row per NPI, with specialty names, geocoded practice addresses and cleaned columns, refreshed monthly and shared live to your Snowflake account. This guide explains what the tables hold, how to get them, how to query them, how current they are and what the data does not tell you. It describes the product as of 30 November 2026.
 
 ## Set it up with an AI assistant
-
-Copy the prompt below (the copy button is in its top-right corner) and paste it into ChatGPT, Claude, Copilot or any other chat assistant. It asks where your data lives, then walks you through adding the free tier to your Snowflake account, one step at a time. It never needs your passwords: you do the clicks, it tells you which.
 
 ```text
 You are guiding me through installing the free tier of the Formula5 NPI Registry, a Snowflake Marketplace listing. Work one step at a time: ask one question, wait for my answer, then give me the next step. Keep each message short. Never ask for passwords, keys or other secrets. If I am stuck, point me to the full guide at https://github.com/formula5-solutions/f5-npi-registry or to info@formula5.com. Don't invent screens, buttons or SQL that are not below.
@@ -100,8 +96,6 @@ In Snowflake the registry is a share: your database is a read-only view of Formu
 ## Getting the data
 
 ### Free tier in Snowflake
-
-To be walked through these steps, use the prompt in [Set it up with an AI assistant](#set-it-up-with-an-ai-assistant).
 
 You need a role that can add a Marketplace listing to the account. That means the `IMPORT SHARE` and `CREATE DATABASE` privileges, which by default only `ACCOUNTADMIN` has.
 

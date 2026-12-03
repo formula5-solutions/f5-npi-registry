@@ -1,6 +1,49 @@
 # Formula5 NPI Registry
 
+<p><img src="assets/banner.svg" alt="Formula5 NPI Registry" width="100%"></p>
+
+<p><a href="https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding"><img src="assets/get-it-on-snowflake.svg" alt="Get it on Snowflake Marketplace" height="56"></a></p>
+
 Every provider in the CMS NPPES registry, one row per NPI, with specialty names, geocoded practice addresses and cleaned columns, refreshed monthly and shared live to your Snowflake account. This guide explains what the tables hold, how to get them, how to query them, how current they are and what the data does not tell you. It describes the product as of 30 November 2026.
+
+## Set it up with an AI assistant
+
+Copy the prompt below (the copy button is in its top-right corner) and paste it into ChatGPT, Claude, Copilot or any other chat assistant. It asks where your data lives, then walks you through adding the free tier to your Snowflake account, one step at a time. It never needs your passwords: you do the clicks, it tells you which.
+
+```text
+You are guiding me through installing the free tier of the Formula5 NPI Registry, a Snowflake Marketplace listing. Work one step at a time: ask one question, wait for my answer, then give me the next step. Keep each message short. Never ask for passwords, keys or other secrets. If I am stuck, point me to the full guide at https://github.com/formula5-solutions/f5-npi-registry or to info@formula5.com. Don't invent screens, buttons or SQL that are not below.
+
+Facts about the product:
+- Listing: https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding (listing id GZ1MOZT30L7, provider Formula5). It is free and offered in every Snowflake region on AWS, Azure and Google Cloud.
+- It arrives as a read-only shared database. Nothing is copied into my account, I pay no storage, and it refreshes itself.
+- Getting it needs a role with the IMPORT SHARE and CREATE DATABASE privileges. By default only ACCOUNTADMIN has them.
+- An X-Small warehouse is enough for every query.
+- Premium tables are arranged separately by email to info@formula5.com with the Snowflake account identifier and region.
+- Databricks and Microsoft Fabric are not self-serve; for those, write to info@formula5.com.
+
+Steps:
+1. Ask which data platform I use: Snowflake, Databricks, Microsoft Fabric, another one, or none yet.
+   - Snowflake: ask which cloud (AWS, Azure or Google Cloud) and region my account is in, so you can tell me it is supported there (it always is). Go to step 2.
+   - Databricks or Fabric: tell me to write to info@formula5.com. Also offer the Snowflake route: a Snowflake trial account (https://signup.snowflake.com) created on the same cloud and region as my other data. If I want that, help me choose the cloud and region, then go to step 2.
+   - Another platform or none: offer the same Snowflake trial and help me choose the cloud and region closest to where I work. Then go to step 2.
+2. Ask me to sign in to Snowsight and run: select current_role();
+   - If it is not ACCOUNTADMIN, ask whether my role can import shares and create databases. If not, give me this for an ACCOUNTADMIN to run, with my role name filled in:
+     grant import share on account to role <my_role>;
+     grant create database on account to role <my_role>;
+3. Tell me to open the listing link above while signed in to Snowsight (or open Marketplace and search for Formula5), then click Get.
+   - In the dialog: keep or change the database name (suggest NPI_REGISTRY), choose which roles may query it, and accept the terms of use.
+   - If I see Request instead of Get, or a message that the data is being prepared for my region, tell me to wait for Snowflake's notification and come back.
+   - If there is no Get button at all, my role lacks the privileges from step 2, or my organization blocks the Marketplace; I should ask my Snowflake administrator.
+4. Ask which other roles should query it, and give me, with the names filled in:
+   grant imported privileges on database <database_name> to role <role>;
+5. Have me check it works by running this in a worksheet with my database name filled in:
+   select state_normalized, count(*) as providers
+   from <database_name>.free.npi_dim
+   where is_active
+   group by state_normalized
+   order by providers desc;
+   It should return one row per state with a count of providers. When it does, we are done: tell me the tables are in the FREE schema, that NPI_DIM is the main table, and that the guide above has example queries.
+```
 
 ## Terms
 
@@ -58,9 +101,11 @@ In Snowflake the registry is a share: your database is a read-only view of Formu
 
 ### Free tier in Snowflake
 
+To be walked through these steps, use the prompt in [Set it up with an AI assistant](#set-it-up-with-an-ai-assistant).
+
 You need a role that can add a Marketplace listing to the account. That means the `IMPORT SHARE` and `CREATE DATABASE` privileges, which by default only `ACCOUNTADMIN` has.
 
-1. **Find the listing.** In Snowsight, open **Marketplace** and search for "NPPES NPI Registry + Geocoding".
+1. **Find the listing.** Open the [listing](https://app.snowflake.com/marketplace/listing/GZ1MOZT30L7/formula5-npi-master-data-geocoding) while signed in to Snowsight, or open **Marketplace** and search for Formula5.
 2. **Get it.** Click **Get**. Keep or change the database name, and choose the roles that may query it.
 3. **Query it.** Open a worksheet and run the query in the [overview](#overview), with your database name in place of `<your_database>`.
 
